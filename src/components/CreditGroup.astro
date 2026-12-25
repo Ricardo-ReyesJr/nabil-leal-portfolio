@@ -1,0 +1,19 @@
+---
+import type { Credit } from '../data/site';
+interface Props { heading: string; credits: Credit[]; }
+const { heading, credits } = Astro.props;
+---
+<section class="credit-group">
+  <h2>{heading}</h2>
+  <ul class="credits">
+    {credits.map((credit, i) => (
+      <li style={`--d:${(i * 0.09).toFixed(2)}s`}>
+        <div>
+          <span class="production">{credit.production}</span><br />
+          <span class="role-line">{credit.role} &middot; {credit.detail}</span>
+        </div>
+        <span class="year">{credit.year}</span>
+      </li>
+    ))}
+  </ul>
+</section>

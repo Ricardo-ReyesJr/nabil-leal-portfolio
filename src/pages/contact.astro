@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { contactPhoto, site } from '../data/site';
+---
+<Layout
+  title="Contact — Nabil Leal"
+  description="Contact Nabil Leal for casting, stage, and creative work. Send a message or reach him on Instagram at @nabilmisael."
+  current="contact"
+>
+  <h1 class="page-title">Contact</h1>
+  <div class="split">
+    <div class="portrait">
+      <Image src={contactPhoto.src} alt={contactPhoto.alt} widths={[400, 640, 880]} sizes="(max-width: 760px) 92vw, 400px" loading="eager" />
+    </div>
+    <div>
+      <p class="reveal">For casting, stage, and creative work, send a message below.</p>
+      <p class="required-note">All fields are required.</p>
+      <form
+        name="contact"
+        method="POST"
+        action="/thank-you/"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        data-contact-form
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="honeypot" aria-hidden="true">
+          <label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <div class="field">
+          <label for="name">Your name (required)</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+          <p class="error" id="name-error">Please enter your name.</p>
+        </div>
+        <div class="field">
+          <label for="email">Your email (required)</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+          <p class="error" id="email-error">Please enter a valid email address.</p>
+        </div>
+        <div class="field">
+          <label for="subject">Subject (required)</label>
+          <input id="subject" name="subject" type="text" autocomplete="off" required aria-describedby="subject-error" />
+          <p class="error" id="subject-error">Please enter a subject.</p>
+        </div>
+        <div class="field">
+          <label for="message">Message (required)</label>
+          <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error">Please write a message.</p>
+        </div>
+        <button type="submit" class="pill send-btn" data-send>Send</button>
+      </form>
+      <p class="instagram-line">
+        Instagram: <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">{site.instagramHandle}</a>
+      </p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var form = document.querySelector('[data-contact-form]');
+      if (!form) return;
+      form.setAttribute('novalidate', '');
+      form.addEventListener('submit', function (event) {
+        var firstInvalid = null;
+        form.querySelectorAll('[required]').forEach(function (input) {
+          var field = input.closest('.field');
+          var valid = input.value.trim() !== '' &&
+            (input.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim()));
+          field.classList.toggle('invalid', !valid);
+          input.setAttribute('aria-invalid', String(!valid));
+          if (!valid && !firstInvalid) firstInvalid = input;
+        });
+        if (firstInvalid) {
+          event.preventDefault();
+          firstInvalid.focus();
+          return;
+        }
+        var btn = form.querySelector('[data-send]');
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+      });
+      form.querySelectorAll('[required]').forEach(function (input) {
+        input.addEventListener('input', function () {
+          input.closest('.field').classList.remove('invalid');
+          input.removeAttribute('aria-invalid');
+        });
+      });
+    })();
+  </script>
+</Layout>

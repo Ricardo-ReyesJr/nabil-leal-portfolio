@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { heroPhoto, bioParagraphs } from '../data/site';
+---
+<Layout
+  title="Nabil Leal — Actor, Writer, Improviser, Creator"
+  description="Portfolio of Nabil Leal, actor, writer, improviser, and creator. Lead roles in short film, principal work on Univision / UniMás television, and stage credits through 2025."
+  current="home"
+>
+  <div class="split">
+    <div class="portrait">
+      <Image src={heroPhoto.src} alt={heroPhoto.alt} widths={[400, 640, 880]} sizes="(max-width: 760px) 92vw, 400px" loading="eager" />
+    </div>
+    <div>
+      <p class="lede reveal">Nabil Leal is an actor, writer, improviser, and creator.</p>
+      <p class="reveal" style="--d:.12s">{bioParagraphs[0].replace('Nabil Leal is an actor, writer, improviser, and creator. ', '')}</p>
+      <p class="reveal" style="--d:.24s">Fluent in Spanish, with impressions, voices, and a wide range of accents.</p>
+      <div class="quick-links reveal" style="--d:.36s">
+        <a class="pill" href="/bio/">Bio</a>
+        <a class="pill" href="/resume/">Resume</a>
+        <a class="pill" href="/photos/">Photos</a>
+        <a class="pill" href="/contact/">Contact</a>
+      </div>
+    </div>
+  </div>
+</Layout>

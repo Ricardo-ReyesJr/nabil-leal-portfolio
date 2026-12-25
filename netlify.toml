@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# IMPORTANT: enable form detection in the Netlify dashboard
+# (Site configuration > Forms > Enable form detection) BEFORE the first deploy,
+# or the contact form will not register.

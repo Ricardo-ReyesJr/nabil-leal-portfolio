@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { bioPhoto } from '../data/site';
+---
+<Layout
+  title="Bio — Nabil Leal"
+  description="Biography of Nabil Leal, actor, writer, improviser, and creator — short-film leads, Univision / UniMás television, and stage work."
+  current="bio"
+>
+  <h1 class="page-title">Bio</h1>
+  <div class="split">
+    <div class="portrait">
+      <Image src={bioPhoto.src} alt={bioPhoto.alt} widths={[400, 640, 880]} sizes="(max-width: 760px) 92vw, 400px" loading="eager" />
+    </div>
+    <div>
+      <p class="reveal">Nabil Leal is an <span class="highlight">actor, writer, improviser, and creator</span>. His screen work includes lead roles in the short films <em>Behind My Gun</em>, <em>The Sin of Frank Frechette</em>, <em>The Deal</em>, <em>The Teddy Dollar Bill</em>, and <em>Midnight Cow Son</em>, and principal work on Univision / UniMás television.</p>
+      <p class="reveal" style="--d:.15s">On stage he played the Red Eye Man in <em>A Wrinkle in Time</em> (2025) and was a principal in <em>A Sketch of New York</em> (2023).</p>
+      <p class="reveal" style="--d:.3s">Fluent in Spanish, he also brings impressions, voices, singing, dancing, improvisation, and accents from Texan and Mexican-American to British Cockney, Russian, and Australian.</p>
+      <div class="quick-links reveal" style="--d:.45s">
+        <a class="pill" href="/resume/">See the resume</a>
+        <a class="pill" href="/contact/">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</Layout>

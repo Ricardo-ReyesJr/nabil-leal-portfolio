@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { photos } from '../data/site';
+const filters = ['All', 'Headshots', 'Film', 'Television'];
+---
+<Layout
+  title="Photos — Nabil Leal"
+  description="Headshots, film stills, and television photos of actor Nabil Leal, including Enamorandonos on Univision / UniMás."
+  current="photos"
+>
+  <h1 class="page-title">Photos</h1>
+  <div class="filter-row" role="group" aria-label="Filter photos by category">
+    {filters.map((filter, i) => (
+      <button type="button" class="pill filter-btn" data-filter={filter} aria-pressed={i === 0 ? 'true' : 'false'}>
+        {filter}
+      </button>
+    ))}
+  </div>
+  <p class="visually-hidden" role="status" data-filter-status>Showing all {photos.length} photos</p>
+  <ul class="photo-grid">
+    {photos.map((photo, i) => (
+      <li data-category={photo.category} style={`--d:${((i % 8) * 0.06).toFixed(2)}s`}>
+        <button
+          type="button"
+          class="photo-tile"
+          data-photo-index={i}
+          data-full={photo.src.src}
+          data-caption={photo.caption}
+          aria-label={`View larger: ${photo.alt}`}
+        >
+          <Image src={photo.src} alt="" widths={[320, 480, 640]} sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 250px" loading="lazy" />
+        </button>
+        <p class="photo-caption">{photo.caption}</p>
+      </li>
+    ))}
+  </ul>
+
+  <dialog class="lightbox" aria-labelledby="lightbox-caption">
+    <img data-lightbox-img src="" alt="" />
+    <div class="lightbox-bar">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        <button type="button" class="pill" data-lightbox-prev>Previous</button>
+        <button type="button" class="pill" data-lightbox-next>Next</button>
+        <button type="button" class="pill" data-lightbox-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script is:inline>
+    (function () {
+      var buttons = document.querySelectorAll('[data-filter]');
+      var items = document.querySelectorAll('.photo-grid li');
+      var status = document.querySelector('[data-filter-status]');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+          var shown = 0;
+          items.forEach(function (item) {
+            var match = filter === 'All' || item.getAttribute('data-category') === filter;
+            item.hidden = !match;
+            if (match) shown += 1;
+          });
+          if (status) status.textContent = 'Showing ' + shown + ' photos' + (filter === 'All' ? '' : ' in ' + filter);
+        });
+      });
+
+      var dialog = document.querySelector('dialog.lightbox');
+      var img = dialog.querySelector('[data-lightbox-img]');
+      var caption = dialog.querySelector('#lightbox-caption');
+      var tiles = Array.prototype.slice.call(document.querySelectorAll('[data-photo-index]'));
+      var current = 0;
+      var lastTrigger = null;
+
+      function visibleTiles() {
+        return tiles.filter(function (t) { return !t.closest('li').hidden; });
+      }
+      function show(tile) {
+        current = tiles.indexOf(tile);
+        img.src = tile.getAttribute('data-full');
+        img.alt = tile.getAttribute('aria-label').replace('View larger: ', '');
+        caption.textContent = tile.getAttribute('data-caption');
+      }
+      function step(dir) {
+        var vis = visibleTiles();
+        var pos = vis.indexOf(tiles[current]);
+        var next = vis[(pos + dir + vis.length) % vis.length];
+        show(next);
+      }
+      tiles.forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          lastTrigger = tile;
+          show(tile);
+          dialog.showModal();
+          dialog.querySelector('[data-lightbox-close]').focus();
+        });
+      });
+      dialog.querySelector('[data-lightbox-close]').addEventListener('click', function () { dialog.close(); });
+      dialog.querySelector('[data-lightbox-prev]').addEventListener('click', function () { step(-1); });
+      dialog.querySelector('[data-lightbox-next]').addEventListener('click', function () { step(1); });
+      dialog.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowLeft') step(-1);
+        if (event.key === 'ArrowRight') step(1);
+      });
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', function () {
+        if (lastTrigger) lastTrigger.focus();
+      });
+    })();
+  </script>
+</Layout>

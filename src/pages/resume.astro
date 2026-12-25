@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CreditGroup from '../components/CreditGroup.astro';
+import { stats, shortFilms, television, stage, skills, accents } from '../data/site';
+---
+<Layout
+  title="Resume — Nabil Leal"
+  description="Acting resume of Nabil Leal: short-film lead roles, Enamorandonos on Univision / UniMás, stage credits, skills, and accents. Downloadable PDF."
+  current="resume"
+>
+  <h1 class="page-title">Resume</h1>
+  <ul class="stats" aria-label="Casting stats">
+    {stats.map((stat, i) => (
+      <li style={`--d:${(i * 0.09).toFixed(2)}s`}>
+        <span class="visually-hidden">{stat.label}: </span>{stat.value}
+      </li>
+    ))}
+  </ul>
+  <div class="resume-grid">
+    <CreditGroup heading="Short Film" credits={shortFilms} />
+    <div>
+      <CreditGroup heading="Television" credits={television} />
+      <CreditGroup heading="Stage" credits={stage} />
+      <div class="download-row">
+        <a class="pill" href="/downloads/nabil-leal-resume.pdf" download>Download PDF</a>
+      </div>
+    </div>
+  </div>
+  <div class="skills-block">
+    <h2>Skills</h2>
+    <div class="marquee" tabindex="0" role="region" aria-label={`Skills: ${skills.join(', ')}`}>
+      <div class="marquee-track" aria-hidden="true">
+        {skills.map((skill) => <span>{skill}</span>)}
+        {skills.map((skill) => <span class="dup">{skill}</span>)}
+      </div>
+    </div>
+    <h2>Accents</h2>
+    <ul class="accents">
+      {accents.map((accent) => <li>{accent}</li>)}
+    </ul>
+  </div>
+</Layout>
